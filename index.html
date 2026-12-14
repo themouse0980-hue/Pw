@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STUDY ORBIT</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { background: #070b14; color: #f1f5f9; padding: 16px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 16px; background: #0f172a; border: 1px solid #1e293b;
+      border-radius: 12px; margin-bottom: 18px;
+    }
+    .brand { font-size: 20px; font-weight: bold; letter-spacing: 1px; color: #22c55e; }
+    .sub { font-size: 12px; color: #94a3b8; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: #0f172a; border: 1px solid #1e293b; border-radius: 14px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .banner { width: 100%; height: 145px; object-fit: cover; background: #1e293b; }
+    .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .tag { font-size: 11px; color: #38bdf8; font-weight: bold; }
+    .title { font-size: 16px; font-weight: bold; }
+    .enroll-btn {
+      margin-top: auto; padding: 10px; border: none; border-radius: 8px;
+      background: #22c55e; color: #052e16; font-weight: bold; cursor: pointer;
+    }
+    .enroll-btn:hover { opacity: 0.9; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div>
+      <div class="brand">STUDY ORBIT</div>
+      <div class="sub">Batches &amp; Platforms Directory</div>
+    </div>
+  </header>
+
+  <main class="grid" id="itemsGrid"></main>
+
+  <script>
+    // यहीं से एक-एक करके नए प्लेटफॉर्म या बैच जोड़ते जाओ
+    const STUDY_ITEMS = [
+      {
+        id: "pw-1",
+        platform: "PW",
+        title: "Sample Batch 1",
+        banner: "https://via.placeholder.com/600x300/1e293b/22c55e?text=STUDY+ORBIT+BATCH+1",
+        enrollUrl: "#pw-batch-1"
+      }
+      // अगला जोड़ना हो तो कॉमा लगाकर नया ब्लॉक यहाँ चिपका दो
+    ];
+
+    const grid = document.getElementById("itemsGrid");
+
+    function renderItems(list) {
+      grid.innerHTML = "";
+      list.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="banner" src="${item.banner}" alt="${item.title}" />
+          <div class="card-body">
+            <span class="tag">${item.platform}</span>
+            <div class="title">${item.title}</div>
+            <button class="enroll-btn">Enroll</button>
+          </div>
+        `;
+        card.querySelector(".enroll-btn").addEventListener("click", () => {
+          if (item.enrollUrl.startsWith("http")) {
+            window.open(item.enrollUrl, "_blank");
+          } else {
+            alert(item.title + " (" + item.platform + ") selected!");
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    renderItems(STUDY_ITEMS);
+  </script>
+</body>
+</html>
